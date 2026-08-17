@@ -1,6 +1,8 @@
 import { Fragment } from 'react'
-import { stateMeta } from '../lib/state'
+import { stateMeta, daysSince } from '../lib/state'
 import CommentThread from './CommentThread'
+
+const STALE_BLOCKED_DAYS = 3
 
 export default function IssueTable({ issues, expandedId, onToggle }) {
   if (issues.length === 0) {
@@ -27,12 +29,14 @@ export default function IssueTable({ issues, expandedId, onToggle }) {
           {issues.map((issue) => {
             const meta = stateMeta(issue.bucket)
             const isExpanded = expandedId === issue.id
+            const blockedDays = issue.bucket === 'blocked' ? daysSince(issue.updatedAt) : null
+            const isStaleBlocked = blockedDays !== null && blockedDays >= STALE_BLOCKED_DAYS
             return (
               <Fragment key={issue.id}>
                 <tr
                   onClick={() => onToggle(issue.id)}
                   className={`cursor-pointer border-t border-gray-100 transition hover:bg-gray-50 ${
-                    isExpanded ? 'bg-gray-50' : ''
+                    isStaleBlocked ? 'bg-red-50' : isExpanded ? 'bg-gray-50' : ''
                   }`}
                 >
                   <td className="truncate px-4 py-3 font-mono text-xs text-gray-500">{issue.identifier}</td>
@@ -44,6 +48,11 @@ export default function IssueTable({ issues, expandedId, onToggle }) {
                       <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
                       {meta.label}
                     </span>
+                    {isStaleBlocked && (
+                      <span className="ml-1.5 text-[11px] font-medium text-red-500">
+                        hace {blockedDays}d
+                      </span>
+                    )}
                   </td>
                 </tr>
                 {isExpanded && (

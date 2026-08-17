@@ -127,7 +127,11 @@ export default function App() {
           blocked={metrics.blocked}
           completed={metrics.completed}
         />
-        <ProgressBar completedPoints={metrics.completedPoints} totalPoints={metrics.totalPoints} />
+        <ProgressBar
+          completedPoints={metrics.completedPoints}
+          totalPoints={metrics.totalPoints}
+          cycleEndsAt={data?.cycle?.endsAt}
+        />
         <Filters
           stateFilter={stateFilter}
           onStateChange={setStateFilter}

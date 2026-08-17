@@ -83,6 +83,7 @@ async function fetchIssues(apiKey, cycleId) {
           title
           description
           estimate
+          updatedAt
           state { name type }
           assignee { name }
           labels { nodes { name } }
@@ -168,6 +169,7 @@ export async function getSprintData({ apiKey, forceRefresh = false } = {}) {
         title: issue.title,
         description: issue.description || '',
         estimate: issue.estimate ?? 0,
+        updatedAt: issue.updatedAt,
         state: issue.state?.name || 'Desconocido',
         bucket: bucketize(issue.state?.name, issue.state?.type),
         assignee: issue.assignee?.name || 'Sin asignar',

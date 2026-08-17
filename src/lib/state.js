@@ -29,3 +29,15 @@ export function formatDate(iso) {
     minute: '2-digit',
   })
 }
+
+export function daysUntil(iso) {
+  if (!iso) return null
+  const diffMs = new Date(iso).getTime() - Date.now()
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24))
+}
+
+export function daysSince(iso) {
+  if (!iso) return null
+  const diffMs = Date.now() - new Date(iso).getTime()
+  return Math.floor(diffMs / (1000 * 60 * 60 * 24))
+}
