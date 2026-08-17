@@ -15,6 +15,12 @@ export default function Header({ cycleName, updatedAt, onRefresh, refreshing }) 
                 Última actualización: {new Date(updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
               </span>
             )}
+            <a
+              href="mailto:product@fundeen.com?subject=TICKET%20-%20"
+              className="rounded-md bg-white/10 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-white/20"
+            >
+              Abrir ticket a Producto
+            </a>
             <button
               onClick={onRefresh}
               disabled={refreshing}
