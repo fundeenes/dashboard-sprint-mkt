@@ -91,13 +91,14 @@ export default function App() {
 
   const metrics = useMemo(() => {
     const inProgress = issues.filter((i) => i.bucket === 'in_progress').length
+    const inReview = issues.filter((i) => i.bucket === 'in_review').length
     const blocked = issues.filter((i) => i.bucket === 'blocked').length
     const completed = issues.filter((i) => i.bucket === 'completed').length
     const totalPoints = issues.reduce((sum, i) => sum + (i.estimate || 0), 0)
     const completedPoints = issues
       .filter((i) => i.bucket === 'completed')
       .reduce((sum, i) => sum + (i.estimate || 0), 0)
-    return { total: issues.length, inProgress, blocked, completed, totalPoints, completedPoints }
+    return { total: issues.length, inProgress, inReview, blocked, completed, totalPoints, completedPoints }
   }, [issues])
 
   const handleToggle = (id) => setExpandedId((current) => (current === id ? null : id))
@@ -124,6 +125,7 @@ export default function App() {
         <MetricsRow
           total={metrics.total}
           inProgress={metrics.inProgress}
+          inReview={metrics.inReview}
           blocked={metrics.blocked}
           completed={metrics.completed}
         />

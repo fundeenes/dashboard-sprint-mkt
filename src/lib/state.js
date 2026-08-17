@@ -1,6 +1,7 @@
 export const STATE_META = {
   pending: { label: 'Pendiente', dot: 'bg-gray-400', badge: 'bg-gray-100 text-gray-700' },
   in_progress: { label: 'En progreso', dot: 'bg-blue-500', badge: 'bg-blue-100 text-blue-700' },
+  in_review: { label: 'En revisión', dot: 'bg-purple-500', badge: 'bg-purple-100 text-purple-700' },
   blocked: { label: 'Bloqueada', dot: 'bg-red-500', badge: 'bg-red-100 text-red-700' },
   completed: { label: 'Completada', dot: 'bg-green-500', badge: 'bg-green-100 text-green-700' },
   cancelled: { label: 'Cancelada', dot: 'bg-slate-400', badge: 'bg-slate-100 text-slate-600' },

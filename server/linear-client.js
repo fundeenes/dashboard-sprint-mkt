@@ -106,6 +106,7 @@ async function fetchIssues(apiKey, cycleId) {
 function bucketize(stateName, stateType) {
   const name = (stateName || '').toLowerCase()
   if (name.includes('bloque') || name.includes('block')) return 'blocked'
+  if (name.includes('revis') || name.includes('review')) return 'in_review'
   switch (stateType) {
     case 'completed':
       return 'completed'
